@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Popup Auto Closer – Settings</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    label { display: block; font-weight: 600; margin-top: 20px; }
+    .hint { color: #666; font-size: 12px; margin: 2px 0 6px; }
+    textarea { width: 100%; box-sizing: border-box; height: 120px; font: 13px/1.4 ui-monospace, Consolas, monospace; padding: 8px; }
+    .actions { margin-top: 20px; display: flex; gap: 8px; align-items: center; }
+    button { padding: 6px 14px; font: inherit; cursor: pointer; }
+    .delays { display: flex; gap: 24px; }
+    .delays input { width: 100px; margin-left: 6px; padding: 4px; font: inherit; }
+    #status { color: #1a7f37; }
+  </style>
+</head>
+<body>
+  <h1>Popup Auto Closer</h1>
+  <p class="hint">One domain per line. You can paste full URLs; they are trimmed to the domain on save. Subdomains are included.</p>
+
+  <label for="targetSites">Target sites</label>
+  <p class="hint">Every popup opened by these sites is closed unless its destination is in the whitelist.</p>
+  <textarea id="targetSites" spellcheck="false"></textarea>
+
+  <label for="whitelist">Whitelist</label>
+  <p class="hint">Destination domains that popups may open. The target sites above are always allowed; no need to add them here.</p>
+  <textarea id="whitelist" spellcheck="false"></textarea>
+
+  <label>Close timing (ms)</label>
+  <p class="hint">A popup is closed only after its page has finished loading, so the site doesn't see it blocked instantly like an adblocker would. <b>Min delay</b>: never close sooner than this. <b>Max wait</b>: if the page still hasn't loaded by then, close it anyway. Range 0–20000; if min is greater than max they are swapped on save.</p>
+  <div class="delays">
+    <span>Min delay <input type="number" id="minDelay" min="0" max="20000" step="100"></span>
+    <span>Max wait <input type="number" id="maxWait" min="0" max="20000" step="100"></span>
+  </div>
+
+  <div class="actions">
+    <button id="save">Save</button>
+    <button id="reset">Restore defaults</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
